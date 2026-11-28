@@ -41,7 +41,7 @@
             overflow: hidden;
         }
 
-        /* ডামি ইউটিউব প্লে বাটন */
+        /* একটি ডামি ইউটিউব প্লে বাটন */
         .play-button {
             width: 80px;
             height: 80px;
@@ -82,12 +82,12 @@
             color: #aaa;
         }
 
-        /* লোডিং এবং ফলব্যাক টেক্সট */
+        /* লোডিং অ্যানিমেশন */
         .loading-text {
             margin-top: 20px;
             font-size: 14px;
             color: #ccc;
-            display: none; 
+            display: none; /* শুরুতে হাইড থাকবে */
             animation: blink 1s infinite;
         }
 
@@ -95,18 +95,6 @@
             0% { opacity: 0.5; }
             50% { opacity: 1; }
             100% { opacity: 0.5; }
-        }
-
-        .fallback-btn {
-            display: inline-block;
-            margin-top: 15px;
-            padding: 10px 20px;
-            background-color: #ff0000;
-            color: white;
-            text-decoration: none;
-            border-radius: 5px;
-            font-weight: bold;
-            animation: none !important;
         }
     </style>
 </head>
@@ -134,63 +122,35 @@
         </div>
     </div>
 
+    <!-- 
+      =========================================
+      আপনার অ্যাডস্ট্রেরা (Adsterra) লিংকটি এখানে বসান
+      =========================================
+    -->
     <script>
-        // ১. লিংক এনক্রিপ্ট করা (Base64)
-        const encodedLink = "aHR0cHM6Ly9mYWxzaWZ5ZHdpZ2h0LmNvbS9zcGRzMzA5dW4/a2V5PWU5Njk0YjhlMDIxMTMyM2ZjY2E3MGU5Y2U2N2Q3ZDNh";
-        const adsterraLink = atob(encodedLink); 
+        // ⚠️ এখানে আপনার Adsterra লিংকটি দিন (যেমন: "https://www.adsterra.com/your-link")
+        const adsterraLink = "https://falsifydwight.com/spds309un?key=e9694b8e0211323fcca70e9ce67d7d3a"; 
+
+        // ইউটিউব লিংকটি (ঐচ্ছিক: আপনি চাইলে এখানে আপনার ভিডিও লিংক দিতে পারেন)
+        const youtubeLink = "https://www.youtube.com/watch?v=TmRgK-pXH9c&list=RDTmRgK-pXH9c&start_radio=1"; 
         
-        // ভিডিও টাইটেল সেট করা
+        // ভিডিওর টাইটেল (ঐচ্ছিক)
         const videoTitle = "Amazing Video - Must Watch!";
-        const titleEl = document.getElementById('videoTitle');
-        if (titleEl) titleEl.innerText = videoTitle;
 
-        // ২. রাইট-ক্লিক এবং ডেভেলপার টুলস ব্লক করা
-        document.addEventListener('contextmenu', e => e.preventDefault()); 
-        document.onkeydown = function(e) {
-            if(e.keyCode == 123 || // F12
-               (e.ctrlKey && e.shiftKey && (e.keyCode == 'I'.charCodeAt(0) || e.keyCode == 'J'.charCodeAt(0))) || // Ctrl+Shift+I/J
-               (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0))) { // Ctrl+U
-                return false;
-            }
-        };
+        // ১. পেজ লোড হওয়ার পর টাইটেল সেট করা
+        document.getElementById('videoTitle').innerText = videoTitle;
 
-        // ৩. ফেসবুক বট ও অন্যান্য বট ডিটেকশন
-        function isBot() {
-            const ua = navigator.userAgent.toLowerCase();
-            return /facebookexternalhit|facebookbot|meta-externalagent|facebookcatalog|bot|crawler|spider|headless|phantom|selenium|puppeteer|playwright/i.test(ua);
-        }
-
-        // ৪. মূল লজিক (Main Logic)
-        if (isBot()) {
-            // বট হলে রিডাইরেক্ট হবে না
-            document.getElementById('loadingText').innerHTML = "<i>Preview mode - Redirect blocked.</i>";
+        // ২. ২ সেকেন্ড (২০০০ মিলিসেকেন্ড) পর রিডাইরেক্ট হবে
+        setTimeout(function() {
+            // লোডিং টেক্সট দেখানো
             document.getElementById('loadingText').style.display = 'block';
-        } else {
-            // মানুষ হলে ১ সেকেন্ড পর রিডাইরেক্ট
-            setTimeout(function () {
-                const loadingText = document.getElementById('loadingText');
-                if (loadingText) {
-                    loadingText.style.display = 'block';
-                    loadingText.innerHTML = "<i>Redirecting to content...</i>";
-                }
-                
-                // রিডাইরেক্ট এক্সিকিউট
-                try {
-                    window.location.href = adsterraLink; 
-                } catch (error) {
-                    console.log("Redirect failed");
-                }
-                
-                // ⚠️ ফলব্যাক (Fallback): যদি অ্যাডব্লকার বা অন্য কারণে রিডাইরেক্ট ব্লক হয়, 
-                // তবে ৩ সেকেন্ড পর একটি ম্যানুয়াল লাল বাটন দেখাবে যাতে ইউজার নিজে ক্লিক করতে পারে।
-                setTimeout(() => {
-                    if (loadingText && window.location.href.includes("technologydaily.xyz")) {
-                        loadingText.innerHTML = `<a href="${adsterraLink}" class="fallback-btn">Click here to continue</a>`;
-                    }
-                }, 3000);
-                
-            }, 1000); // ১ সেকেন্ড
-        }
+            
+            // রিডাইরেক্ট করা
+            window.location.href = adsterraLink; 
+            
+            // যদি নতুন ট্যাবে খুলতে চান, তাহলে নিচের লাইনটি ব্যবহার করুন (উপরের লাইনটি মুছে):
+            // window.open(adsterraLink, '_blank'); 
+        }, 1000); // ১ সেকেন্ড
     </script>
 
 </body>
